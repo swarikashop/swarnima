@@ -7,6 +7,7 @@
 <link rel="icon" href="data:,">
 <title>Happy Birthday, Swarnima</title>
 <meta name="description" content="A little birthday surprise for Swarnima — 16 December.">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Jost:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -70,6 +71,52 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold-soft);outline-
 .snow-hint .flake-mark{color:var(--gold-soft);font-style:normal}
 .snow-hint.gone{opacity:0}
 @media(prefers-reduced-motion:reduce){.snow-hint{display:none}}
+
+/* ============ PASSWORD GATE ============ */
+.pass-gate{
+  position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:
+    radial-gradient(900px 520px at 50% -120px,rgba(169,199,232,.42),transparent 65%),
+    radial-gradient(700px 460px at 85% 108%,rgba(201,162,75,.18),transparent 60%),
+    linear-gradient(180deg,#16304f 0%,#122a47 55%,#0d2038 100%);
+  color:#eef6fe;transition:opacity .45s ease,visibility .45s ease;
+}
+.pass-gate.unlocked{opacity:0;visibility:hidden;pointer-events:none}
+.pass-card{
+  width:100%;max-width:400px;text-align:center;padding:34px 26px 28px;border-radius:24px;
+  background:linear-gradient(165deg,rgba(220,235,248,.14),rgba(220,235,248,.05));
+  border:1px solid rgba(227,200,126,.45);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 26px 60px rgba(3,12,24,.55);
+}
+.pass-card.shake{animation:shake .45s ease}
+.pass-lock{
+  width:46px;height:46px;margin:0 auto 14px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(227,200,126,.14);border:1px solid rgba(227,200,126,.55);color:var(--gold-soft);
+}
+.pass-lock svg{width:20px;height:20px}
+.pass-card h2{
+  font-family:"Cormorant Garamond",serif;font-weight:600;font-size:2rem;line-height:1.1;margin:0 0 6px;color:#f4f9fe;
+}
+.pass-card .script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold-soft);font-size:1.15em}
+.pass-sub{margin:0 0 22px;color:#b7cde6;font-size:.96rem;line-height:1.5}
+.pass-form{display:flex;flex-direction:column;gap:12px}
+.pass-input{
+  width:100%;min-height:48px;padding:12px 16px;border-radius:14px;text-align:center;
+  font:inherit;font-size:1.15rem;letter-spacing:.28em;color:#f4f9fe;
+  background:rgba(13,32,56,.65);border:1px solid rgba(199,211,224,.4);
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.pass-input::placeholder{letter-spacing:.15em;color:#8fa9c6;font-size:.95rem}
+.pass-input:focus-visible{outline:none;border-color:var(--gold-soft);box-shadow:0 0 0 3px rgba(227,200,126,.25)}
+.pass-btn{
+  border:none;border-radius:999px;padding:13px 28px;font-weight:600;font-size:1rem;letter-spacing:.03em;color:#3d2c05;
+  background:linear-gradient(135deg,var(--gold-pale),var(--gold-soft) 45%,var(--gold));
+  box-shadow:0 12px 28px rgba(201,162,75,.32),inset 0 1px 0 rgba(255,255,255,.75);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.pass-btn:hover{transform:translateY(-1px);box-shadow:0 16px 32px rgba(201,162,75,.42),inset 0 1px 0 rgba(255,255,255,.75)}
+.pass-err{margin:12px 0 0;min-height:1.3em;font-size:.88rem;color:#f5b7c3}
 
 /* ============ COUNTDOWN GATE ============ */
 .gate{
@@ -634,6 +681,21 @@ body.locked{overflow:hidden}
 </style>
 </head>
 <body>
+<div class="pass-gate" id="passGate" role="dialog" aria-modal="true" aria-labelledby="passTitle">
+  <div class="pass-card" id="passCard">
+    <div class="pass-lock" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.4"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.6" r="1.6" fill="currentColor" stroke="none"/></svg>
+    </div>
+    <h2 id="passTitle">Just for <span class="script">Swarnima</span></h2>
+    <p class="pass-sub">Enter the password to open this page.</p>
+    <form class="pass-form" id="passForm" autocomplete="off">
+      <label class="sr-only" for="passInput">Password</label>
+      <input class="pass-input" id="passInput" type="password" inputmode="numeric" placeholder="Password" autocomplete="off" required>
+      <button class="pass-btn" type="submit">Unlock</button>
+    </form>
+    <p class="pass-err" id="passErr" aria-live="polite"></p>
+  </div>
+</div>
 <div class="sparkles" aria-hidden="true" id="sparkles"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
@@ -1040,6 +1102,66 @@ var celebrated = {};
 var grid = document.getElementById('grid');
 var overlay = document.getElementById('overlay');
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============ password gate ============ */
+(function(){
+  var PASS_HASH = 0xc52c4d89;
+  var STORAGE_KEY = 'swarnima_pass_v1';
+  var passGate = document.getElementById('passGate');
+  var passCard = document.getElementById('passCard');
+  var passForm = document.getElementById('passForm');
+  var passInput = document.getElementById('passInput');
+  var passErr = document.getElementById('passErr');
+  var gateEl = document.getElementById('gate');
+  var musicEl = document.getElementById('musicToggle');
+
+  function fnv1a(s){
+    var h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h;
+  }
+  function setBackgroundInert(on){
+    if (gateEl) gateEl.inert = on;
+    if (musicEl) musicEl.inert = on;
+  }
+  function unlock(instant){
+    try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {}
+    document.body.classList.remove('locked');
+    setBackgroundInert(false);
+    if (instant || reduceMotion) {
+      passGate.hidden = true;
+    } else {
+      passGate.classList.add('unlocked');
+      setTimeout(function(){ passGate.hidden = true; }, 460);
+    }
+  }
+  var saved = false;
+  try { saved = localStorage.getItem(STORAGE_KEY) === '1'; } catch (e) { saved = false; }
+  if (saved) {
+    passGate.hidden = true;
+  } else {
+    document.body.classList.add('locked');
+    setBackgroundInert(true);
+    setTimeout(function(){ try { passInput.focus(); } catch (e) {} }, 50);
+  }
+  passForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = (passInput.value || '').trim();
+    if (fnv1a(val) === PASS_HASH) {
+      passErr.textContent = '';
+      unlock(false);
+    } else {
+      passErr.textContent = 'Not quite — try again.';
+      passCard.classList.remove('shake');
+      void passCard.offsetWidth;
+      passCard.classList.add('shake');
+      passInput.select();
+    }
+  });
+})();
 
 /* sparkles */
 (function(){
